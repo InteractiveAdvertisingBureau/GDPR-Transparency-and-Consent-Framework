@@ -963,6 +963,7 @@ The _**[Core String](#the-core-string)**_ comes first and includes all the detai
             >Policies</a
           >.
         </p>
+        <p>If this value is <code>1</code> and the vendor declared this Features or Special Features, the vendor can ignore this signal.</p>
       </td>
     </tr>
     <tr style="border-top:2px solid black;">
