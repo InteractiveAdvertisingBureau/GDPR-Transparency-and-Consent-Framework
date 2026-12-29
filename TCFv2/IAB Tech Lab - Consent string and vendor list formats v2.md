@@ -66,7 +66,7 @@
 
 | Date | Version | Comments |
 | :-- | :-- | :-- |
-| Feb 2027 | 2.5 | Added purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features.
+| March 2027 | 2.5 | Added purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features. Incremented GVL version to 4.
 | May 2026 | 2.4 | Based on new policy updates: updated GVL JSON spec to include new StandardTexts field. Also removed text requiring Special Purpose–only vendors to be disclosed under the Legitimate Interest declaration.
 | Apr 2025 | 2.3 | Resolve the LI ambiguity by repurposing and making the ‘Disclosed Vendors’ section a mandatory section of the TC string.
 | Feb 2024 | 2.2 | Deprecated the gdpr_pd macro, and added the field 'environments' to the CMP JSON. |
@@ -355,6 +355,8 @@ The IAB Europe Transparency & Consent Framework [Policies](https://iabeurope.eu/
 [https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/](https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/)
 
 #### Managing conflicting string versions
+
+With the release of TCF v2.5, the policy version has been incremented to version 6. Post 18 February 2028 a TC String created with policy verison set to smller than 6 will be deemed invalid.
 
 With the release of TCF v2.2, the policy version has been incremented to version 4. Post 30 September 2023 a TC String created with a policy version set to smaller than 4 will be deemed invalid. TC Strings with policy version 3 created until 30 September 2023 may still be returned by the CMP API post 30 September 2023"
 
@@ -1346,15 +1348,15 @@ Additional information on Vendors can be downloaded from a domain managed and pu
 
 The GVL is in JSON format and the current version at any given time can be retrieved using the following URL structure:
 
-[https://vendor-list.consensu.org/v3/vendor-list.json](https://vendor-list.consensu.org/v3/vendor-list.json)
+[https://vendor-list.consensu.org/v4/vendor-list.json](https://vendor-list.consensu.org/v4/vendor-list.json)
 
 Previous versions of the Global Vendor List are available here:
 
-[https://vendor-list.consensu.org/v3/archives/vendor-list-v{vendor-list-version}.json](https://vendor-list.consensu.org/v3/archives/vendor-list-v{vendor-list-version}.json)
+[https://vendor-list.consensu.org/v4/archives/vendor-list-v{vendor-list-version}.json](https://vendor-list.consensu.org/v4/archives/vendor-list-v{vendor-list-version}.json)
 
 Where ‘vendor-list-version’ corresponds to the ‘vendorListVersion’ property in the GVL, for example, the following URL would retrieve the GVL update published with version 138
 
-https://vendor-list.consensu.org/v3/archives/vendor-list-v138.json
+https://vendor-list.consensu.org/v4/archives/vendor-list-v138.json
 
 Previous versions of the GVL may only be used in cases when the current version cannot be downloaded (such as when operating in-app while offline), or for change control management.
 
@@ -1374,7 +1376,7 @@ Translations of the names and descriptions for Purposes, Special Purposes, Featu
 file where attributes containing English content (except vendor declaration information) are translated,
 and can be found here:
 
-https://vendor-list.consensu.org/v3/purposes-{language}.json
+https://vendor-list.consensu.org/v4/purposes-{language}.json
 
 Where ‘language’ is a two letter lowercase [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code. Supported languages are listed at the following URL:
 
@@ -1467,9 +1469,9 @@ Here is an annotated example of the GVL’s JSON format and content. Some attrib
 
 ```javascript
 {
-  "gvlSpecificationVersion": 3,
+  "gvlSpecificationVersion": 4,
   "vendorListVersion": 1, // incremented with each published file change
-  "tcfPolicyVersion": 4, // The TCF MO will increment this value whenever a GVL change (such as adding a new Purpose or Feature or a change in Purpose wording) legally invalidates existing TC Strings and requires CMPs to re-establish transparency and consent from users. TCF Policy changes should be relatively infrequent and only occur when necessary to support changes in global mandate. If the policy version number in the latest GVL is different from the value in your TC String, then you need to re-establish transparency and consent for that user. A version 1 format TC String is considered to have a version value of 1.
+  "tcfPolicyVersion": 6, // The TCF MO will increment this value whenever a GVL change (such as adding a new Purpose or Feature or a change in Purpose wording) legally invalidates existing TC Strings and requires CMPs to re-establish transparency and consent from users. TCF Policy changes should be relatively infrequent and only occur when necessary to support changes in global mandate. If the policy version number in the latest GVL is different from the value in your TC String, then you need to re-establish transparency and consent for that user. A version 1 format TC String is considered to have a version value of 1.
   "lastUpdated": "2023-05-26T16:00:00Z",
   "purposes": {
 	/**
