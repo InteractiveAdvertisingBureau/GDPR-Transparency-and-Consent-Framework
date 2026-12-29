@@ -64,7 +64,7 @@ The Transparency and Consent Framework (TCF) was created to help all parties who
 It allows publishers and website operators to communicate to vendors, in a standardized way, what preferences users have expressed when it comes to their personal data. A vendor is a company that participates in the delivery of digital advertising within a publisher’s website, app, or other digital content, that either accesses an end user’s device or browser or processes personal data about end users visiting the publishers content.
 
 The TCF was first introduced in April 2018. This document refers to version 2.2 of the TCF, announced in May 2023, which introduces significant changes and is not backward-compatible with the earlier versions. 
-This document has been updated to reflect version 2.5 of the framework, announce in March 2027.
+This document has been updated to reflect version 2.5 of the framework, announced in March 2027.
 
 The communication between publishers and vendors must pass through a Consent Management Platform (CMP). A CMP can be operated by anyone, as long as the entity that operates it has completed registration and is approved by IAB Europe. A list of all approved CMPs is available [here](https://iabeurope.eu/cmp-list/).
 
@@ -96,7 +96,7 @@ If you have not yet read tech specs or policy, you can access these documents he
 All definitions in the implementation guidelines should reflect definitions provided in the Policy. 
 
 ## What changed in v2.5?<a name="changesV2_5"></a>
-The TCF v2.5 update introduces added support for purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features. With TCF v2.5 we also incremented GVL version to 4.
+The TCF v2.5 update introduces support for purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features. With TCF v2.5 we also incremented GVL version to 4.
 
 ## What changed in v2.3?<a name="changesV2_3"></a>
 The TCF v2.3 update introduces a change to resolve the ambiguity for vendors that declare special purposes. It makes the <b>Disclosed Vendor</b> segment mandatory for CMPs to declare the vendors they have disclosed to the user.
@@ -212,7 +212,7 @@ According to the policies of the Transparency and Consent Framework, a vendor ma
 If transparency or consent information is unavailable in situations where TCF applies, you may not be able to process the user's data.
 
 ## How do I determine which Global Vendor List to use?<a name="choosegvl"></a>
-With TCF v2.5 the global vendor list specification version will be set to 4. We will restart the vendor list version at 1 and increment for each update. TCF v2.5 supports the TCF policy version 6 or higher. The global vendor list (spec version 4) has the policy version encoded accordingly to 6 or higher. The TC string corresponding to TCF v2.5 will also have the policy version set to 6. Vendors need to read the policy version in the TCString to determine which global vendor list to use. (With a policy version set to 4 or 5 the global vendor list with gvlSpecificationVersion set to 3 is to be used. With a policy version set to 6 the global vendor list with gvlSpecificationVersion set to 4 is to be used.)
+With TCF v2.5 the global vendor list specification version will be set to 4. We will restart the vendor list version at 1 and increment for each update. TCF v2.5 supports the TCF policy version 6 or higher. The global vendor list (spec version 4) has the policy version encoded accordingly to 6 or higher. The TC string corresponding to TCF v2.5 will also have the policy version set to 6. Vendors need to read the policy version in the TCString to determine which global vendor list to use. (With a policy version set to 5 the global vendor list with gvlSpecificationVersion set to 3 is to be used. With a policy version set to 6 the global vendor list with gvlSpecificationVersion set to 4 is to be used.)
 
 ## What else is there to consider when integrating with the TCF?<a name="whatelse"></a>
 - Tag management containers should integrate CMP code. In addition to enriching ad calls, a CMP should also support calling a third-party tag management container that will handle robust tag logic already implemented on behalf of the publisher. 
