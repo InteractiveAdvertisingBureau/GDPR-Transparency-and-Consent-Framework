@@ -2,7 +2,7 @@
  # Transparency and Consent String with Global Vendor & CMP List Formats
  **IAB Europe Transparency & Consent Framework**
 
- **Final v.2.2 May 2023**
+ **Final v.2.5 Mar 2027**
 
  Table of Contents
 
@@ -66,6 +66,7 @@
 
 | Date | Version | Comments |
 | :-- | :-- | :-- |
+| March 2027 | 2.5 | Added purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features. Incremented GVL version to 4.
 | May 2026 | 2.4 | Based on new policy updates: updated GVL JSON spec to include new StandardTexts field. Also removed text requiring Special Purpose–only vendors to be disclosed under the Legitimate Interest declaration.
 | Apr 2025 | 2.3 | Resolve the LI ambiguity by repurposing and making the ‘Disclosed Vendors’ section a mandatory section of the TC string.
 | Feb 2024 | 2.2 | Deprecated the gdpr_pd macro, and added the field 'environments' to the CMP JSON. |
@@ -200,12 +201,12 @@ The TCF Policy previously allowed legal bases in the Framework to be established
 
 ### What are publisher restrictions?
 
-Version 2.0 of the Framework introduced the ability for publishers to signal restrictions on how vendors may process personal data. Restrictions can be of two types:
+Version 2.0 of the Framework introduced the ability for publishers to signal restrictions on how vendors may process personal data. Version 2.5 of the Framework expanded this functionality by adding support to restrict features and special features. Restrictions can be of two types:
 
-*  **Purposes.** Restrict the purposes for which personal data is processed by a vendor.
-*  **Legal basis.** Specify the legal basis upon which a publisher requires a vendor to operate where a vendor has signaled flexibility on legal basis in the [GVL](#the-global-vendor-list).
+*  **Purposes/Features/Special Features.** Restrict the purposes, features and/or special features for which personal data is processed by a vendor.
+*  **Legal basis.** Specify the legal basis upon which a publisher requires a vendor to operate. For purposes it specifies the legal basis upon which a publisher requires a vendor to operate where a vendor has signaled flexibility on legal basis in the [GVL](#the-global-vendor-list).
 
-Publisher restrictions are custom requirements specified by a publisher. In order for vendors to determine if processing is permissible at all for a specific purpose or which legal basis is applicable (in case they signaled flexibility in the [GVL](#the-global-vendor-list)) restrictions must be respected.
+Publisher restrictions are custom requirements specified by a publisher. In order for vendors to determine if processing is permissible at all for a specific purpose, feature or special feature or which legal basis (for purposes) is applicable (in case they signaled flexibility in the [GVL](#the-global-vendor-list)) restrictions must be respected.
 
 1. Vendors must always respect a restriction signal that disallows them the processing for a specific purpose regardless of whether or not they have declared that purpose to be “flexible”.
 2. Vendors that declared a purpose with a default legal basis (consent or legitimate interest respectively) but also declared this purpose as flexible must respect a legal basis restriction if present. That means for example in case they declared a purpose as legitimate interest but also declared that purpose as flexible and there is a legal basis restriction to require consent, they must then check for the consent signal and must not apply the legitimate interest signal.
@@ -354,6 +355,8 @@ The IAB Europe Transparency & Consent Framework [Policies](https://iabeurope.eu/
 [https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/](https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/)
 
 #### Managing conflicting string versions
+
+With the release of TCF v2.5, the policy version has been incremented to version 6. Post 18 February 2028 a TC String created with policy verison set to smller than 6 will be deemed invalid.
 
 With the release of TCF v2.2, the policy version has been incremented to version 4. Post 30 September 2023 a TC String created with a policy version set to smaller than 4 will be deemed invalid. TC Strings with policy version 3 created until 30 September 2023 may still be returned by the CMP API post 30 September 2023"
 
@@ -876,8 +879,7 @@ The _**[Core String](#the-core-string)**_ comes first and includes all the detai
       <td colspan="2">
         Number of restriction records to follow.<br /><br /><strong
           style="color:red;"
-          >Value is required</strong
-        >
+          >Value is required</strong>
         even if it is <code>0</code>
       </td>
     </tr>
@@ -886,18 +888,28 @@ The _**[Core String](#the-core-string)**_ comes first and includes all the detai
         PubRestrictionEntry (Repeated NumPubRestrictions times)
       </td>
       <td>
-        Each Publisher Restriction Entry is made up of three parts: Purpose
-        ID, Restriction Type and, List of Vendor IDs under that Purpose
-        restriction.
+        Each Publisher Restriction Entry is made up of four parts: Purpose/Feature/Special Feature Category, Purpose/Feature/Special Feature ID,
+        Restriction Type, and List of Vendor IDs under that Purpose restriction.
       </td>
     </tr>
     <tr>
-      <td>PurposeId</td>
-      <td>6 bits</td>
-      <td>Purpose ID</td>
+      <td>Purpose/Feature/Special Feature Category</td>
+      <td>2 bits</td>
+      <td>Type</td>
       <td>
-        The Vendor’s declared Purpose ID that the publisher has indicated
-        that they are overriding.
+        <p>The type of purpose or feature that the ID belongs to:</p>
+        <p>00 - Publisher Restriction applies to Purposes</p>
+        <p>01 - Reserved</p>
+        <p>10 - Publisher Restriction applies to Features</p>
+        <p>11 - Publisher Restriction applies to Special Features</p>
+      </td>
+    </tr>
+    <tr>
+      <td>PurposeOrFeatureId</td>
+      <td>4 bits</td>
+      <td>Purpose / Feature / Special Feature ID</td>
+      <td>
+        The Vendor’s declared Purpose, Feature or Special Feature ID that the publisher has indicated that they are overriding.
       </td>
     </tr>
     <tr>
@@ -908,8 +920,7 @@ The _**[Core String](#the-core-string)**_ comes first and includes all the detai
           Enum
         </p>
         <p>
-          <code>0</code> Purpose Flatly Not Allowed by Publisher (regardless
-          of Vendor declarations)
+          <code>0</code> Purpose/Feature/Special Feature Flatly Not Allowed by Publisher (regardless of Vendor declarations)
         </p>
         <p>
           <code>1</code> Require Consent (if Vendor has declared the Purpose
@@ -1337,15 +1348,15 @@ Additional information on Vendors can be downloaded from a domain managed and pu
 
 The GVL is in JSON format and the current version at any given time can be retrieved using the following URL structure:
 
-[https://vendor-list.consensu.org/v3/vendor-list.json](https://vendor-list.consensu.org/v3/vendor-list.json)
+[https://vendor-list.consensu.org/v4/vendor-list.json](https://vendor-list.consensu.org/v4/vendor-list.json)
 
 Previous versions of the Global Vendor List are available here:
 
-[https://vendor-list.consensu.org/v3/archives/vendor-list-v{vendor-list-version}.json](https://vendor-list.consensu.org/v3/archives/vendor-list-v{vendor-list-version}.json)
+[https://vendor-list.consensu.org/v4/archives/vendor-list-v{vendor-list-version}.json](https://vendor-list.consensu.org/v4/archives/vendor-list-v{vendor-list-version}.json)
 
 Where ‘vendor-list-version’ corresponds to the ‘vendorListVersion’ property in the GVL, for example, the following URL would retrieve the GVL update published with version 138
 
-https://vendor-list.consensu.org/v3/archives/vendor-list-v138.json
+https://vendor-list.consensu.org/v4/archives/vendor-list-v138.json
 
 Previous versions of the GVL may only be used in cases when the current version cannot be downloaded (such as when operating in-app while offline), or for change control management.
 
@@ -1365,7 +1376,7 @@ Translations of the names and descriptions for Purposes, Special Purposes, Featu
 file where attributes containing English content (except vendor declaration information) are translated,
 and can be found here:
 
-https://vendor-list.consensu.org/v3/purposes-{language}.json
+https://vendor-list.consensu.org/v4/purposes-{language}.json
 
 Where ‘language’ is a two letter lowercase [ISO 639-1](https://en.wikipedia.org/wiki/ISO_639-1) language code. Supported languages are listed at the following URL:
 
@@ -1458,9 +1469,9 @@ Here is an annotated example of the GVL’s JSON format and content. Some attrib
 
 ```javascript
 {
-  "gvlSpecificationVersion": 3,
+  "gvlSpecificationVersion": 4,
   "vendorListVersion": 1, // incremented with each published file change
-  "tcfPolicyVersion": 4, // The TCF MO will increment this value whenever a GVL change (such as adding a new Purpose or Feature or a change in Purpose wording) legally invalidates existing TC Strings and requires CMPs to re-establish transparency and consent from users. TCF Policy changes should be relatively infrequent and only occur when necessary to support changes in global mandate. If the policy version number in the latest GVL is different from the value in your TC String, then you need to re-establish transparency and consent for that user. A version 1 format TC String is considered to have a version value of 1.
+  "tcfPolicyVersion": 6, // The TCF MO will increment this value whenever a GVL change (such as adding a new Purpose or Feature or a change in Purpose wording) legally invalidates existing TC Strings and requires CMPs to re-establish transparency and consent from users. TCF Policy changes should be relatively infrequent and only occur when necessary to support changes in global mandate. If the policy version number in the latest GVL is different from the value in your TC String, then you need to re-establish transparency and consent for that user. A version 1 format TC String is considered to have a version value of 1.
   "lastUpdated": "2023-05-26T16:00:00Z",
   "purposes": {
 	/**

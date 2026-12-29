@@ -3,7 +3,7 @@
 <table>
 <tr>
 	<td><b>Last update</b></td>
-    <td>May 2023</td>
+    <td>Mar 2027</td>
 </tr>
 <tr>
 	<td><b>Created</b></td>
@@ -11,7 +11,7 @@
 </tr>
 </table>
 
-This document provides technical implementation guidelines related to the [IAB Europe Transparency and Consent Framework (TCF) v2.2 technical specs](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework). The IAB Tech Lab GDPR Technical Working Group has collaborated on the following implementation guidelines, and will continue to produce resources supporting industry adoption of the Framework. The intended audience of this document includes product and engineering teams who are building technology based on this framework, and who are looking for guidance on implementation strategies such as questions to ask your platform partners or avoiding common pitfalls.
+This document provides technical implementation guidelines related to the [IAB Europe Transparency and Consent Framework (TCF) v2.5 technical specs](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework). The IAB Tech Lab GDPR Technical Working Group has collaborated on the following implementation guidelines, and will continue to produce resources supporting industry adoption of the Framework. The intended audience of this document includes product and engineering teams who are building technology based on this framework, and who are looking for guidance on implementation strategies such as questions to ask your platform partners or avoiding common pitfalls.
 
 Policy FAQ, webinars, and other resources are available at 
 [https://www.iabeurope.eu/tcf](https://www.iabeurope.eu/tcf))
@@ -19,6 +19,7 @@ Policy FAQ, webinars, and other resources are available at
 ### [Introduction to the TCF](#Intro)<br>
 ### [Common Questions](#commonquestions)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;**[Do I need to read the Policy?](#needpolicy)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;**[What changed in v2.5?](#changesV2_5)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;**[What changed in v2.3?](#changesV2_3)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;**[What changed in v2.2?](#changesV2_2)<br>
 &nbsp;&nbsp;&nbsp;&nbsp;**[What changed in v2.1?](#changesV2_1)<br>
@@ -62,7 +63,8 @@ The Transparency and Consent Framework (TCF) was created to help all parties who
 
 It allows publishers and website operators to communicate to vendors, in a standardized way, what preferences users have expressed when it comes to their personal data. A vendor is a company that participates in the delivery of digital advertising within a publisher’s website, app, or other digital content, that either accesses an end user’s device or browser or processes personal data about end users visiting the publishers content.
 
-The TCF was first introduced in April 2018. This document refers to version 2.2 of the TCF, announced in May 2023, which introduces significant changes and is not backward-compatible with the earlier versions.
+The TCF was first introduced in April 2018. This document refers to version 2.2 of the TCF, announced in May 2023, which introduces significant changes and is not backward-compatible with the earlier versions. 
+This document has been updated to reflect version 2.5 of the framework, announced in March 2027.
 
 The communication between publishers and vendors must pass through a Consent Management Platform (CMP). A CMP can be operated by anyone, as long as the entity that operates it has completed registration and is approved by IAB Europe. A list of all approved CMPs is available [here](https://iabeurope.eu/cmp-list/).
 
@@ -88,10 +90,13 @@ Yes, the technical specifications for the Transparency and Consent (TC) String a
 
 If you have not yet read tech specs or policy, you can access these documents here: 
 - [IAB Europe Transparency and Consent Framework Policies](https://iabeurope.eu/iab-europe-transparency-consent-framework-policies/)
-- [Transparency and Consent String, Version 2.2](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md)
-- [Consent Management Platform API, Version 2.2](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20CMP%20API%20v2.md)
+- [Transparency and Consent String, Version 2.5](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md)
+- [Consent Management Platform API, Version 2.5](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20CMP%20API%20v2.md)
 
 All definitions in the implementation guidelines should reflect definitions provided in the Policy. 
+
+## What changed in v2.5?<a name="changesV2_5"></a>
+The TCF v2.5 update introduces support for purpose/feature/special feature category to the publisher restrictions bitstream to support restricting Purposes, Features and Special Features. With TCF v2.5 we also incremented GVL version to 4.
 
 ## What changed in v2.3?<a name="changesV2_3"></a>
 The TCF v2.3 update introduces a change to resolve the ambiguity for vendors that declare special purposes. It makes the <b>Disclosed Vendor</b> segment mandatory for CMPs to declare the vendors they have disclosed to the user.
@@ -128,6 +133,7 @@ Changes across the Framework are listed below and grouped according to supportin
 - Inclusion of passing “version” argument
 - Addition of in-app “command” for in-app specific values
 - Updates to support special jurisdiction, and publisher restrictions
+- Version 2.5 expanded the publisher restrictions to support purposes, features and special features
 
 ## How do I evaluate the details provided in the TC String?<a name="evaluatetcstring"></a>
 The TC String returned by the CMP API can include three (3) segments of information : the [core string](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#the-core-string), [disclosed vendors](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#disclosed-vendors), and the [publisher TC segment](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#publisher-purposes-transparency-and-consent). The technical specs describing the [TC string](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#about-the-transparency--consent-string-tc-string) provide details on specific information provided in each segment. These details may change from the start of the transaction to the end of the transaction.
@@ -147,7 +153,7 @@ The publisher may implement a CMP in one of two ways:
 2.	**Outsource:** Rely on the service of a CMP registered with IAB Europe and listed [here](https://iabeurope.eu/cmp-list/) as an official CMP. 
 
 ## What publisher controls are available?<a name="pubcontrols"></a>
-Starting with v2 of the TC String, a segment of information enables publishers to define restrictions. When a vendor has declared their legal basis for a purpose as flexible, the publisher can change the vendor’s default choice. For instance if a vendor declares flexible with default choice legitimate interest, the publisher can restrict that choice to require consent.
+Starting with v2 of the TC String, a segment of information enables publishers to define restrictions. Version v2.5 added support for Features and Special Features. When a vendor has declared their legal basis for a purpose as flexible, the publisher can change the vendor’s default choice. For instance if a vendor declares flexible with default choice legitimate interest, the publisher can restrict that choice to require consent.
 
 ## The Global Vendor List<a name="gvl"></a>
 Publishers can ask their partners (advertising vendors, DMPs, analytics vendors, etc.) to register on the Global Vendor List (GVL), if not already registered. The Global Vendor List is maintained with current registered vendors [here](https://vendor-list.consensu.org/v2/vendor-list.json). 
@@ -184,7 +190,7 @@ The relevant signals in the TC string are the GVL version, the publisher restric
 Prior to processing a user’s personal data for a purpose registered in the GVL, for each purpose vendors must:
 
 **Evaluate publisher restrictions** prior to any other signal:
-1.  Check if the publisher completely disallowed processing based on this purpose using a purpose restriction 
+1.  Check if the publisher completely disallowed processing based on this purpose, feature or special feature using a purpose/featur/special feature restriction 
 2.  Check if the publisher restricted the applicable legal basis for this purpose using a legal basis restriction (e.g. the publisher only allows "consent" as legal basis for this purpose, or only allows "legitimate interest" as legal basis for this purpose):
     -  In the absence of a legal basis restriction, vendors must apply their default legal basis
     -  If there is a legal basis restriction vendors must apply the publisher defined legal basis, which is only allowed if that purpose is either declared with the allowed legal basis as default legal basis, or if that purpose was declared as flexible
@@ -206,7 +212,7 @@ According to the policies of the Transparency and Consent Framework, a vendor ma
 If transparency or consent information is unavailable in situations where TCF applies, you may not be able to process the user's data.
 
 ## How do I determine which Global Vendor List to use?<a name="choosegvl"></a>
-With TCF v2.2 the global vendor list specification version will be set to 3. We will restart the vendor list version at 1 and increment for each update. TCF 2.2 supports the TCF policy version 4 or higher. The global vendor list (spec version 3) has the policy version encoded accordingly to 4 or higher. The TC string corresponding to TCF 2.2 will also have the policy version set to 4. Vendors need to read the policy version in the TCString to determine which global vendor list to use. (A policy version of 4 or higher requires the global vendor list with gvlSpecificationVersion set to 3.)
+With TCF v2.5 the global vendor list specification version will be set to 4. We will restart the vendor list version at 1 and increment for each update. TCF v2.5 supports the TCF policy version 6 or higher. The global vendor list (spec version 4) has the policy version encoded accordingly to 6 or higher. The TC string corresponding to TCF v2.5 will also have the policy version set to 6. Vendors need to read the policy version in the TCString to determine which global vendor list to use. (With a policy version set to 5 the global vendor list with gvlSpecificationVersion set to 3 is to be used. With a policy version set to 6 the global vendor list with gvlSpecificationVersion set to 4 is to be used.)
 
 ## What else is there to consider when integrating with the TCF?<a name="whatelse"></a>
 - Tag management containers should integrate CMP code. In addition to enriching ad calls, a CMP should also support calling a third-party tag management container that will handle robust tag logic already implemented on behalf of the publisher. 
@@ -236,7 +242,7 @@ As a CMP, you will need to:
 - Share the TC String with vendors through the available APIs.
 
 ## Storing Consent<a name="storeconsent"></a>
-In version 2 of the TCF Specifications, the storage mechanism used for service-specific and group-specific TC Strings is up to a CMP, including any non-cookie storage mechanism.
+In version 2 of the TCF Specifications, the storage mechanism used for (service-specific) TC Strings is up to a CMP, including any non-cookie storage mechanism.
 
 For long-term storage, the following methods are common across CMPs:
 
@@ -254,7 +260,7 @@ In order to reduce the size of the TC string, CMPs are advised to store/provide 
 
 * In case a vendor has not been disclosed to the user via the CMP UI, there is no need to store restrictions for that vendor in the TC String. Given the vendor was not disclosed both vendor consent and vendor legitimate interest signals in the TC String can be left undefined which suffices to signal that the vendor may not process personal data.
 * In case the user deselects a vendor (neither giving it consent nor allowing it to operate under legitimate interest) the publisher restriction for this vendor does not need to be written out into the TC string. This is to avoid adding extra restrictions that do not impact the outcome. In case a vendor was not given consent nor legitimate interest, no restriction on that vendor would apply.
-* Purpose restrictions that disallow a vendor from processing personal data for a specific purpose only need to be stored in case the vendor was disclosed by the CMP (reflecting the restriction in the UI) and registered for that purpose in the GVL.
+* Purpose restrictions that disallow a vendor from processing personal data for a specific purpose, feature or special feature only need to be stored in case the vendor was disclosed by the CMP (reflecting the restriction in the UI) and registered for that purpose in the GVL.
 * Legal Basis restrictions are only needed in situations where the vendor was disclosed by the CMP (reflecting the restriction in the UI) and is declaring flexibility in the GVL for the corresponding purpose, meaning that:
 
     1. The vendor registered a purpose as legitimate interest (default legal basis), but also registered this purpose as flexible (i.e. also accepts consent as a legal basis). In this case a "require consent" restriction is needed to signal that the vendor may only process using consent as legal basis.
