@@ -492,7 +492,7 @@ TCData = {
         /**
          * 0 - Not Allowed
         **/
-        'vendor id': 0
+        '[vendor id]': 0
       }
     }
   }
@@ -711,9 +711,9 @@ InAppTCData = {
        * the restrictionType for features and specialFeatures is always 0 (not allowed)
        */
 
-      '[purposeId]': {[vendorId]:[restrictionType], [vendorId]:[restrictionType], ...},
-      'feature:[featureId]': {[vendorId]:[restrictionType], [vendorId]:[restrictionType], ...},
-      'specialFeature:[specialFeatureId]': {[vendorId]:[restrictionType], [vendorId]:[restrictionType], ...}
+      '[purposeId]': '[vendorId 0]...[maXVendorId]'},
+      'feature:[featureId]': '[vendorId 0]...[maXVendorId]',
+      'specialFeature:[specialFeatureId]': '[vendorId 0]...[maXVendorId]'
 
     }
   }
